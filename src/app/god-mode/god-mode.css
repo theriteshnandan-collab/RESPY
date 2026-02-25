@@ -1,0 +1,497 @@
+/* ===========================================
+   AUTOCORP GOD MODE - COMMAND CENTER STYLES
+   Elite-tier cyberpunk dark theme
+   =========================================== */
+
+/* Base Variables */
+:root {
+    --god-bg: #0a0a0f;
+    --god-surface: rgba(255, 255, 255, 0.03);
+    --god-border: rgba(255, 255, 255, 0.08);
+    --god-text: #e4e4e7;
+    --god-text-muted: #71717a;
+    --god-accent: #00f0ff;
+    --god-accent-purple: #a855f7;
+    --god-success: #22c55e;
+    --god-warning: #eab308;
+    --god-danger: #ef4444;
+    --god-glow: 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+/* God Mode Container */
+.god-mode {
+    min-height: 100vh;
+    background: var(--god-bg);
+    background-image: 
+        radial-gradient(ellipse at top, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at bottom right, rgba(0, 240, 255, 0.05) 0%, transparent 50%);
+    color: var(--god-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Header */
+.god-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--god-border);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 10, 15, 0.8);
+}
+
+.god-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.god-logo-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--god-accent), var(--god-accent-purple));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.god-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--god-surface);
+    border: 1px solid var(--god-border);
+    border-radius: 9999px;
+    font-size: 0.875rem;
+}
+
+.god-status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--god-success);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Main Grid Layout */
+.god-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+@media (max-width: 1200px) {
+    .god-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .god-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Panel Base */
+.god-panel {
+    background: var(--god-surface);
+    border: 1px solid var(--god-border);
+    border-radius: 16px;
+    padding: 1.25rem;
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+}
+
+.god-panel:hover {
+    border-color: rgba(0, 240, 255, 0.2);
+    box-shadow: var(--god-glow);
+}
+
+.god-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--god-border);
+}
+
+.god-panel-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--god-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Agent Cards */
+.agent-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.agent-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--god-border);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.agent-card:hover {
+    background: rgba(0, 240, 255, 0.05);
+    border-color: var(--god-accent);
+    transform: translateY(-2px);
+}
+
+.agent-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--god-accent), var(--god-accent-purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin: 0 auto 0.5rem;
+}
+
+.agent-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+}
+
+.agent-type {
+    font-size: 0.75rem;
+    color: var(--god-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.agent-stat {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--god-accent);
+}
+
+/* Treasury Panel */
+.treasury-balance {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--god-accent), var(--god-accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+
+.treasury-stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--god-border);
+    font-size: 0.875rem;
+}
+
+.treasury-stat:last-child {
+    border-bottom: none;
+}
+
+.treasury-stat-label {
+    color: var(--god-text-muted);
+}
+
+.treasury-transactions {
+    margin-top: 1rem;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.tx-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem;
+    border-radius: 8px;
+    font-size: 0.8125rem;
+    transition: background 0.2s;
+}
+
+.tx-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.tx-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+}
+
+.tx-icon.credit {
+    background: rgba(34, 197, 94, 0.1);
+    color: var(--god-success);
+}
+
+.tx-icon.debit {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--god-danger);
+}
+
+.tx-amount {
+    margin-left: auto;
+    font-weight: 600;
+}
+
+.tx-amount.credit {
+    color: var(--god-success);
+}
+
+.tx-amount.debit {
+    color: var(--god-danger);
+}
+
+/* Pulse Monitor */
+.pulse-countdown {
+    text-align: center;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.pulse-time {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--god-accent);
+}
+
+.pulse-label {
+    font-size: 0.75rem;
+    color: var(--god-text-muted);
+    margin-top: 0.25rem;
+}
+
+.goal-list {
+    space-y: 0.5rem;
+}
+
+.goal-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.goal-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.goal-status.active {
+    background: var(--god-success);
+}
+
+.goal-status.paused {
+    background: var(--god-warning);
+}
+
+.goal-agent {
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.goal-freq {
+    font-size: 0.75rem;
+    color: var(--god-text-muted);
+    margin-left: auto;
+}
+
+/* Marketplace */
+.listing-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--god-border);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    transition: all 0.2s;
+}
+
+.listing-card:hover {
+    background: rgba(168, 85, 247, 0.05);
+    border-color: var(--god-accent-purple);
+}
+
+.listing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.listing-title {
+    font-weight: 600;
+    font-size: 0.9375rem;
+}
+
+.listing-price {
+    background: linear-gradient(135deg, var(--god-accent), var(--god-accent-purple));
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.listing-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--god-warning);
+}
+
+.listing-stats {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--god-text-muted);
+    margin-top: 0.5rem;
+}
+
+/* Activity Feed */
+.activity-feed {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-left: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.activity-item:hover {
+    background: rgba(255, 255, 255, 0.02);
+    border-left-color: var(--god-accent);
+}
+
+.activity-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+.activity-icon.task {
+    background: rgba(0, 240, 255, 0.1);
+}
+
+.activity-icon.money {
+    background: rgba(34, 197, 94, 0.1);
+}
+
+.activity-icon.marketplace {
+    background: rgba(168, 85, 247, 0.1);
+}
+
+.activity-text {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+.activity-time {
+    font-size: 0.6875rem;
+    color: var(--god-text-muted);
+    margin-top: 0.25rem;
+}
+
+/* Buttons */
+.god-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.god-btn-primary {
+    background: linear-gradient(135deg, var(--god-accent), var(--god-accent-purple));
+    color: #000;
+}
+
+.god-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--god-glow);
+}
+
+.god-btn-ghost {
+    background: transparent;
+    border: 1px solid var(--god-border);
+    color: var(--god-text);
+}
+
+.god-btn-ghost:hover {
+    background: var(--god-surface);
+    border-color: var(--god-accent);
+}
+
+/* Scrollbar */
+.god-mode ::-webkit-scrollbar {
+    width: 6px;
+}
+
+.god-mode ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.god-mode ::-webkit-scrollbar-thumb {
+    background: var(--god-border);
+    border-radius: 3px;
+}
+
+.god-mode ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.15);
+}

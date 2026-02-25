@@ -1,0 +1,58 @@
+[
+    {
+        "id": "agent-001",
+        "name": "SalesAgent-001",
+        "type": "sales",
+        "status": "running",
+        "currentTask": "Scraping Twitter for crypto founders",
+        "progress": 34,
+        "logs": [],
+        "metrics": {
+            "tasksCompleted": 47,
+            "successRate": 94,
+            "avgDuration": "12m"
+        }
+    },
+    {
+        "id": "agent-002",
+        "name": "ResearchBot-Alpha",
+        "type": "research",
+        "status": "idle",
+        "currentTask": null,
+        "progress": 0,
+        "logs": [],
+        "metrics": {
+            "tasksCompleted": 128,
+            "successRate": 99,
+            "avgDuration": "8m"
+        }
+    },
+    {
+        "id": "agent-003",
+        "name": "GrowthGenius-X",
+        "type": "marketing",
+        "status": "idle",
+        "currentTask": null,
+        "progress": 0,
+        "logs": [],
+        "metrics": {
+            "tasksCompleted": 56,
+            "successRate": 88,
+            "avgDuration": "4m"
+        }
+    },
+    {
+        "id": "agent-004",
+        "name": "DevBot-9000",
+        "type": "coder",
+        "status": "idle",
+        "currentTask": null,
+        "progress": 0,
+        "logs": [],
+        "metrics": {
+            "tasksCompleted": 215,
+            "successRate": 97,
+            "avgDuration": "2m"
+        }
+    }
+]
